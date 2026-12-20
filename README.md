@@ -1,75 +1,93 @@
-### Hi there, I'm Sipho 👋
-
-I'm a second-year **Information Systems student at the University of Pretoria** with a deep passion for C++, AI, and high-performance computing that extends far beyond the classroom. I love tackling complex problems, from building neural networks from scratch in C++ to designing self-learning game agents. I have moved on to working on developing systems using web development frameworks like Node JS and React.
-
----
-
-### 🛠️ My Pinned Projects
-
-Here are a couple of projects I'm proud of. They showcase my dedication to building robust, functional applications.
-
-| Project                                                 | Description                                                                                                                              | Technologies Used                                               |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| 🎓 **[Academic-OS](https://github.com/Ta-Pc/Academic-OS)**         | An offline-first personal academic analytical engine to be the single source of truth for a student's performance. Replaces spreadsheets with powerful goal tracking and real-time analytics. | `React`, `TypeScript`, `Zustand`, `SQLite (sql.js)`, `PWA`          |
-| 🐍 **[AI-Snake-Game](https://github.com/Ta-Pc/AI-Snake-Game)**         | A comprehensive AI framework in Python to implement, test, and visualize a variety of pathfinding algorithms in a classic game environment.     | `Python`, `Pygame`, `AI Algorithms (A*, BFS, DFS)`, `OOP`         |
-| ⚛️ **[Physics-Simulation](https://github.com/Ta-Pc/Physics-Simulation)** | A 2D physics engine built from scratch in C++ to model real-world physical forces like gravity, collisions, and spring mechanics. | `C++`, `SFML`, `CMake`, `Physics Engine Design`, `OOP`            |
-| 📅 **[Event-Countdown-Widget](https://github.com/Ta-Pc/Ta-Pc-EventCountdownWidget)** | A modern, customizable Android home screen widget that provides at-a-glance countdowns to your important calendar events, with Material You theming. | `Java`, `Android SDK`, `AppWidgets`, `Material Components` |
-
----
-
-### 💻 My Tech Toolbox
-
-A curated list of my favorite languages, platforms, and tools.
-
-#### Languages
-<p align="left">
-  <a href="https://isocpp.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++"/>
-  </a>
-  <a href="https://dotnet.microsoft.com/en-us/languages/csharp" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=c-sharp&logoColor=white" alt="C#"/>
-  </a>
-  <a href="https://www.python.org" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  </a>
+<p align="center">
+  <img src="./assets/hero-banner.png" alt="Sipho Zuma — Applied AI Systems & Full-Stack Software Engineer" width="100%" />
 </p>
 
-#### Tools & Platforms
-<p align="left">
-      <a href="https://visualstudio.microsoft.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Visual%20Studio-5C2D91?style=for-the-badge&logo=visual-studio&logoColor=white" alt="Visual Studio"/>
-  </a>
-  <a href="https://developer.android.com/studio" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Android%20Studio-3DDC84?style=for-the-badge&logo=android-studio&logoColor=white" alt="Android Studio"/>
-  </a>
-  <a href="https://www.sfml-dev.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/SFML-8CC44F?style=for-the-badge&logo=sfml&logoColor=white" alt="SFML"/>
-  </a>
-  <a href="https://cmake.org/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/CMake-%23008FBA.svg?style=for-the-badge&logo=cmake&logoColor=white" alt="CMake"/>
-  </a>
-  <a href="https://git-scm.com/" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" alt="git"/>
-  </a>
+<p align="center">
+  <a href="./PORTFOLIO.md"><strong>Deep Engineering Case Studies (PORTFOLIO.md)</strong></a> ·
+  <a href="https://academic-os.pages.dev"><strong>Academic-OS Live App</strong></a> ·
+  <a href="https://www.linkedin.com/in/sipho-zuma-tapysics/"><strong>LinkedIn</strong></a>
 </p>
 
 ---
 
-### 🌱 What I'm Focused On
+### Applied AI Systems & Full-Stack Software Engineer
 
-*   **Academics:** Excelling in my **BIT: Information Systems** degree at UP, focusing on Systems Analysis, C# Programming, and Business Studies.
-*   **Deeper Learning:** Mastering advanced Information Systems Analyst Tools and techniques to model and develop information systems.
-*   **Project Development:** Currently working on [Academic-OS](https://github.com/Ta-Pc/Academic-OS), an advanced academic system responsible for tracking assignments and academic performance.
+Final-year **BIT (Information Systems) — Data Science Management** student at the **University of Pretoria**, **Moshal Scholar**, **Student IT Technician at UP CBT Labs**, and **Frontend & Backend Development Lead** for **SignalWorks** (INF 370 Capstone).
+
+I build **local-first desktop, web, and mobile software**, **on-device AI & voice pipelines on Apple Silicon (MLX)**, and **performance-conscious systems & embedded tools** designed to stay fast, reliable, and offline-capable under real-world constraints.
 
 ---
 
-### 📫 Let's Connect!
+### Engineering Overview
 
-I'm always open to discussing technology, collaborating on interesting projects, or connecting with fellow developers.
+<p align="center">
+  <img src="./assets/engineering-pillars.png" alt="Three Engineering Pillars: Local-First Full-Stack Apps, On-Device AI & Voice Systems, and Systems & Embedded Engineering" width="100%" />
+</p>
 
-*   **Email:** [sip.zuma@gmail.com](mailto:sip.zuma@gmail.com)
-*   **LinkedIn:** [linkedin.com/in/siphozuma-1890aa264](https://www.linkedin.com/in/siphozuma-1890aa264)
+---
 
-<br>
+### Flagship Systems
 
-*Pronouns: He/Him*
+Every system below links to a deep architectural breakdown in **[`PORTFOLIO.md`](./PORTFOLIO.md)** (Problem → Architecture & Decisions → Verified Stack → Scope). Four ship as live public repositories; the remaining five are production/local engineering builds documented with sanitized verified metrics.
+
+#### Pillar 1 — Local-First Full-Stack Applications
+
+| System | Summary | Verified Stack & Key Facts | Links |
+|---|---|---|---|
+| **Academic-OS** | Offline-first academic analytics platform & study engine with local persistence, optional Google Drive sync, and dry-run AI proposal staging (`SAVEPOINT` diff preview before human review). | `React`, `Vite`, `TypeScript`, `Zustand`, `TanStack Query`, `SQLite WASM (sql.js)`, `Electron`, `Capacitor`, `OAuth 2.0` · **v7.4.0 · 20 releases** | [Live Repo](https://github.com/Ta-Pc/Academic-OS) · [Live Web](https://academic-os.pages.dev) · [Case Study](./PORTFOLIO.md#academic-os) |
+| **CBT Insight Audit** | Portable Windows x64 Electron audit & reconciliation tool automating exam-submission folder checks across **3 labs / 120 workstations**, with single-page A4 PDF module control forms and clean lecturer ZIP exports. | `React 19`, `TypeScript`, `Electron 33`, `Zustand 5`, `Tailwind CSS 3`, `archiver` (0 native C++ addons) · **6,129 LOC · 19 Vitest tests · `< 20 ms` eval** | [Case Study](./PORTFOLIO.md#cbt-insight-audit) *(internal production tool)* |
+
+#### Pillar 2 — On-Device AI & Voice Systems
+
+| System | Summary | Verified Stack & Key Facts | Links |
+|---|---|---|---|
+| **Forensic Voice & Interview Simulator** | Local Apple Silicon speech forensics, full-duplex S2S coaching, and standalone offline HTML reporting powered by the shared `mlx-voice-kit` daemon (`Qwen3.5-9B-4bit` with mutation-safe Prefix KV Caching & 60s idle-TTL to `0 MB` GPU VRAM). | `Python`, `Swift`, `MLX`, `Qwen3.5-9B-4bit`, `Haru-4B-MLX-8bit`, `Bark 3.0 Pro`, `PaddleOCR-VL-1.6-4bit`, `Silero VAD`, `SwiftF0` · **3,375 + 10,387 LOC · 57 tests** | [Case Study](./PORTFOLIO.md#forensic-voice-and-interview-simulator) *(local build)* |
+| **Crunch Time** | Native macOS spatial analog clock & offline voice planning assistant pairing a SwiftUI/AppKit client with a deterministic Python AST shortcut compiler, local phone bridge, and 2-way `offline_state.json` sync. | `Swift 6.2`, `SwiftUI`, `AppKit`, `sqlite3`, `EventKit`, `IOKit`, `CoreAudio`, `Python` · **9,351 Swift + 5,940 Python LOC · 46 tests** | [Case Study](./PORTFOLIO.md#crunch-time) *(local build)* |
+
+#### Pillar 3 — Systems, Algorithms & Embedded Engineering
+
+| System | Summary | Verified Stack & Key Facts | Links |
+|---|---|---|---|
+| **Android 16 Wi-Fi 5 eBPF Router** | Custom networking build delivering an AP+STA repeater setup with VoLTE ADB tuning and a lightweight companion utility. | `Android 16`, `Wi-Fi 5`, `eBPF`, `ADB` · **`~100 KB` companion app** | [Case Study](./PORTFOLIO.md#android-16-wifi-5-ebpf-router) *(local build)* |
+| **AI-Snake-Game** | Interactive framework visualizing open/closed-set exploration across **7 AI search algorithms** (incl. `A*`, `BFS`, `DFS`, Greedy Best-First, Online Search, Hamiltonian Cycle) with autonomous and human modes. | `Python`, `Pygame`, `OOP`, `Apache-2.0` · **2 ★** | [Live Repo](https://github.com/Ta-Pc/AI-Snake-Game) · [Case Study](./PORTFOLIO.md#ai-snake-game) |
+| **Physics-Simulation** | 2D physics simulation engine built from scratch modeling gravity, elastic collisions, uniform circular motion, vertical projectiles, Hooke's Law springs, and boundary constraints. | `C++17`, `SFML 3.0.0`, `CMake`, `OpenGL`, `GPL-3.0` | [Live Repo](https://github.com/Ta-Pc/Physics-Simulation) · [Case Study](./PORTFOLIO.md#physics-simulation) |
+| **Event Countdown Widget** | Native Android home screen widget suite (single-event & scrollable list) featuring Material You dynamic theming, Swiss-style typography, calendar filtering, and `BootReceiver` reboot resilience. | `Java`, `Android SDK`, `AppWidgets`, `AlarmManager`, `Material You`, `Apache-2.0` | [Live Repo](https://github.com/Ta-Pc/Ta-Pc-EventCountdownWidget) · [Case Study](./PORTFOLIO.md#event-countdown-widget) |
+| **ESP32 Elderly Emergency Alert** | Embedded IoT emergency alerting project designed for accessible rapid-notification assistance. | `ESP32`, `Embedded IoT` | [Case Study](./PORTFOLIO.md#esp32-elderly-emergency-alert) *(hardware project)* |
+
+> *Historical Archive:* [`Academic-OS30`](https://github.com/Ta-Pc/Academic-OS30) is retained publicly as an early Next.js 14 / Prisma 6 / PostgreSQL prototype superseded by [`Academic-OS`](https://github.com/Ta-Pc/Academic-OS).
+
+---
+
+### Core Technical Stack
+
+| Domain | Technologies |
+|---|---|
+| **Languages** | `TypeScript` · `Python` · `Swift 6.2` · `C++17` · `Java` · `SQL` · `C#` |
+| **Full-Stack & Local-First** | `React` (`React 19` on CBT Insight Audit) · `Vite` · `Electron` (`Electron 33`) · `Capacitor` · `Zustand` · `TanStack Query` · `Tailwind CSS` · `SQLite WASM (sql.js)` · `Google Drive OAuth 2.0` |
+| **On-Device AI & Audio** | `Apple Silicon MLX` · `Qwen3.5-9B-4bit` (Prefix KV Caching) · `Haru-4B-MLX-8bit` · `Bark 3.0 Pro` · `PaddleOCR-VL-1.6-4bit` · `Silero VAD` · `SwiftF0` · `AVFoundation` / `Apple Vision` daemons |
+| **Systems, Graphics & Mobile** | `SwiftUI` / `AppKit` · `SFML 3.0.0` · `CMake` · `OpenGL` · `Android SDK` (`AppWidgets`, `AlarmManager`, `Material You`) · `Pygame` · `eBPF` · `ADB` · `ESP32` |
+| **Engineering & Quality** | `Git` · `GitHub Actions` · `Vitest` · `Python unittest` · `Swift Testing` · `electron-builder` · `SAVEPOINT` Dry-Run Staging |
+
+---
+
+### Academic & Leadership Highlights
+
+- **Degree:** BIT (Information Systems) — Data Science Management, **University of Pretoria** *(final year)*
+- **Scholarships & Awards:** **Moshal Scholar** · **Moshal Award for Academic Excellence & Most Improved Student** *(Mar 2026)* · **Kutlwanong STEM Alumnus**
+- **Academic Distinctions:** `INF 154` **(84%)** · `INF 164` **(79%)** · `JCP 202` **(77.45%)** · `AIM 111` **(76%)** · `INF 272` **(76%)**
+- **Experience & Leadership:**
+  - **Student IT Technician**, UP CBT Labs *(Jan 2026 – Present)* — supporting high-stakes exam lab operations and shipping internal automation tooling
+  - **Frontend & Backend Development Lead**, SignalWorks *(INF 370 Capstone)* — leading end-to-end architecture, API design, and delivery
+
+---
+
+### Connect
+
+Open to connecting on **applied AI systems**, **local-first software engineering**, and **full-stack TypeScript / Electron / systems roles**.
+
+- **GitHub:** [github.com/Ta-Pc](https://github.com/Ta-Pc)
+- **LinkedIn:** [linkedin.com/in/sipho-zuma-tapysics](https://www.linkedin.com/in/sipho-zuma-tapysics/)
+- **Engineering Case Studies:** [`PORTFOLIO.md`](./PORTFOLIO.md)
+- **Live Product:** [academic-os.pages.dev](https://academic-os.pages.dev)
+
+*Johannesburg / Pretoria, Gauteng, South Africa · He/Him*
