@@ -34,7 +34,7 @@ Every system below links to a deep architectural breakdown in **[`PORTFOLIO.md`]
 
 | System | Summary | Verified Stack & Key Facts | Links |
 |---|---|---|---|
-| **Academic-OS** | Offline-first academic analytics platform & study engine with local persistence, optional Google Drive sync, and dry-run AI proposal staging (`SAVEPOINT` diff preview before human review). | `React`, `Vite`, `TypeScript`, `Zustand`, `TanStack Query`, `SQLite WASM (sql.js)`, `Electron`, `Capacitor`, `OAuth 2.0` · **v7.4.0 · 20 releases** | [Live Repo](https://github.com/Ta-Pc/Academic-OS) · [Live Web](https://academic-os.pages.dev) · [Case Study](./PORTFOLIO.md#academic-os) |
+| **Academic-OS** | Offline-first academic analytics platform & study engine with local persistence, **46 SQLite migrations**, **HLC sync**, **Web Worker analytics**, **MCP Server (5 tools)**, **17 Agent tool modules**, **Obsidian Vault Bridge**, and **`mlx-voice-kit` Local Study AI Sidecar** (`SAVEPOINT` dry-run staging to `PendingAiMigrations`). | `React 19.1.1`, `TypeScript 5.8`, `Vite 6`, `Zustand 5`, `TanStack Query 5`, `Zod 4`, `Electron 36`, `Capacitor 8` (+ 5 native Android widget classes), `SQLite WASM (sql.js 1.13.0)`, `@capacitor-community/sqlite`, `Google Drive OAuth 2.0` · **v7.15.2 active codebase (97 tags) / v7.4.0 public binary release · ~139.4k clean LOC · 42 test files / 310 Vitest cases** | [Live Repo](https://github.com/Ta-Pc/Academic-OS) · [Live Web](https://academic-os.pages.dev) · [Case Study](./PORTFOLIO.md#academic-os) |
 | **CBT Insight Audit** | Portable Windows x64 Electron audit & reconciliation tool automating exam-submission folder checks across **3 labs / 120 workstations**, with single-page A4 PDF module control forms and clean lecturer ZIP exports. | `React 19`, `TypeScript`, `Electron 33`, `Zustand 5`, `Tailwind CSS 3`, `archiver` (0 native C++ addons) · **6,129 LOC · 19 Vitest tests · `< 20 ms` eval** | [Case Study](./PORTFOLIO.md#cbt-insight-audit) *(internal production tool)* |
 
 #### Pillar 2 — On-Device AI & Voice Systems
@@ -63,10 +63,10 @@ Every system below links to a deep architectural breakdown in **[`PORTFOLIO.md`]
 | Domain | Technologies |
 |---|---|
 | **Languages** | `TypeScript` · `Python` · `Swift 6.2` · `C++17` · `Java` · `SQL` · `C#` |
-| **Full-Stack & Local-First** | `React` (`React 19` on CBT Insight Audit) · `Vite` · `Electron` (`Electron 33`) · `Capacitor` · `Zustand` · `TanStack Query` · `Tailwind CSS` · `SQLite WASM (sql.js)` · `Google Drive OAuth 2.0` |
-| **On-Device AI & Audio** | `Apple Silicon MLX` · `Qwen3.5-9B-4bit` (Prefix KV Caching) · `Haru-4B-MLX-8bit` · `Bark 3.0 Pro` · `PaddleOCR-VL-1.6-4bit` · `Silero VAD` · `SwiftF0` · `AVFoundation` / `Apple Vision` daemons |
+| **Full-Stack & Local-First** | `React 19` · `Vite 6` · `Electron 36` / `Electron 33` · `Capacitor 8` · `Zustand 5` · `TanStack Query 5` · `Zod 4` · `Tailwind CSS` · `SQLite WASM (sql.js)` · `Hybrid Logical Clock (HLC)` · `Web Workers` · `Google Drive OAuth 2.0` |
+| **On-Device AI & Audio** | `Apple Silicon MLX` · `Qwen3.5-9B-4bit` (Prefix KV Caching) · `Haru-4B-MLX-8bit` · `Bark 3.0 Pro` · `PaddleOCR-VL-1.6-4bit` · `Silero VAD` · `SwiftF0` · `MCP Server (5 tools)` · `17 Agent Tool Modules` · `AVFoundation` / `Apple Vision` daemons |
 | **Systems, Graphics & Mobile** | `SwiftUI` / `AppKit` · `SFML 3.0.0` · `CMake` · `OpenGL` · `Android SDK` (`AppWidgets`, `AlarmManager`, `Material You`) · `Pygame` · `eBPF` · `ADB` · `ESP32` |
-| **Engineering & Quality** | `Git` · `GitHub Actions` · `Vitest` · `Python unittest` · `Swift Testing` · `electron-builder` · `SAVEPOINT` Dry-Run Staging |
+| **Engineering & Quality** | `Git` · `GitHub Actions` · `Vitest` · `knip` · `Python unittest` · `Swift Testing` · `electron-builder` · `SAVEPOINT` Dry-Run Staging · `Obsidian Vault Bridge` |
 
 ---
 

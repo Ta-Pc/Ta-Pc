@@ -13,7 +13,7 @@ Every metric, file count, line count, test count, and technology listed here ref
 ## Contents
 
 **Pillar 1 — Local-First Full-Stack Applications**
-- [Academic OS](#academic-os) *(Live Public Repo · `v7.4.0` · 20 Releases)*
+- [Academic OS](#academic-os) *(Active `v7.15.2` · `v7.4.0` Public Releases)*
 - [CBT Insight Audit](#cbt-insight-audit) *(Sanitized Internal Production Tool)*
 
 **Pillar 2 — On-Device AI & Voice Systems**
@@ -31,7 +31,7 @@ Every metric, file count, line count, test count, and technology listed here ref
 
 ## Academic OS
 
-**Pillar:** Local-First Full-Stack Applications · **Status:** Active (`v7.4.0`, 20 GitHub Releases) · **Links:** [GitHub Repo](https://github.com/Ta-Pc/Academic-OS) · [Live Web App](https://academic-os.pages.dev) · [Releases](https://github.com/Ta-Pc/Academic-OS/releases)
+**Pillar:** Local-First Full-Stack Applications · **Status:** Active (**`v7.15.2`** active private codebase · **97 tags** · **`v7.4.0`** latest public binary release, 20 GitHub Releases) · **Links:** [GitHub Repo](https://github.com/Ta-Pc/Academic-OS) · [Live Web App](https://academic-os.pages.dev) · [Releases](https://github.com/Ta-Pc/Academic-OS/releases)
 
 ### Problem
 University students commonly track module weights, assessments, study hours, and GPA trajectories inside fragmented spreadsheets. Spreadsheets break under multi-semester structures, offer poor mobile usability, drift across devices, and provide no safe mechanism for AI-assisted planning without risking destructive edits to personal records.
@@ -40,27 +40,32 @@ University students commonly track module weights, assessments, study hours, and
 
 ![Academic OS 4-Layer Architecture](./assets/academic-os-architecture.png)
 
-- **Local-First SQLite WASM (`sql.js`) Database:** Executes directly inside the browser and native shells without requiring a central multi-tenant backend server. Users keep full control of their academic database offline.
-- **User-Owned Cloud Sync via Google Drive API (OAuth 2.0):** Synchronizes database/export state through the user's own Google Drive (`drive.file` / `drive.appdata` scopes), engineered with reduced bandwidth overhead and resolved cascading soft-delete behavior across devices.
-- **Safe Human-in-the-Loop AI Governance (`SAVEPOINT` Dry-Run Layer):** Rather than letting an LLM mutate live records directly, the companion local AI proposal pipeline opens a SQLite `SAVEPOINT dry_run_sp`, captures pre/post table snapshots to compute entity-level diffs (`dataDiffJson`), rolls back cleanly with zero mutations to the live database, and stages proposals into `PendingAiMigrations` (`status = 'PENDING'`) for explicit UI review.
-- **Single-Codebase Cross-Platform Delivery:** React + Vite + TypeScript frontend compiled for Web/PWA (`academic-os.pages.dev`), Desktop (`Electron`), and Mobile (`Capacitor`) via GitHub Actions release workflows.
-- **Evolution from Server-Backed Prototype:** Supersedes the earlier [`Academic-OS30`](https://github.com/Ta-Pc/Academic-OS30) prototype (August 2025: Next.js 14, React 18, Prisma 6, PostgreSQL, Docker Compose), which validated the core schema before pivoting to a zero-server, local-first architecture.
+- **Local-First SQLite Storage (`46` Versioned Migrations):** Runs directly inside the browser and desktop via `SQLite WASM` (`sql.js 1.13.0`) and natively on mobile via `@capacitor-community/sqlite 7.0.2`, evolving cleanly across **46 migrations** (`001_base_baseline` → `046_content_aware_study_pacer`) with atomic SQLite writes and zero mandatory multi-tenant backend.
+- **Causal Multi-Device Sync (HLC + Google Drive OAuth 2.0):** Combines a **Hybrid Logical Clock (`HybridLogicalClock.ts`)** for causal ordering and conflict resolution with user-owned **Google Drive API (`drive.appdata`)** storage, cloud-sync overwrite protection, and cascading soft-delete integrity.
+- **Off-Main-Thread Analytics & Reactivity:** Dedicated **Web Worker analytics offloading** (`analytics.worker.ts`) keeps UI responsiveness snappy across BI snapshots, custom tile formulas (`hot-formula-parser`), and focus/practice calculations.
+- **Safe Human-in-the-Loop AI & MCP Governance:** Ships a real **`@modelcontextprotocol/sdk 1.30.0` MCP Server** (stdio transport, **5 tools**: `query_database`, `propose_database_change`, `list_modules`, `get_assessments`, `find_duplicate_assessments`) plus **17 in-app Agent tool modules** behind `AgentSafetyGuard`. Proposed mutations execute inside a SQLite `SAVEPOINT` dry-run, compute entity-level diffs (`dataDiffJson`), roll back cleanly with zero live mutations, and stage into `PendingAiMigrations` (`status = 'PENDING'`) for explicit human review.
+- **Local Study AI Sidecar & Obsidian Vault Bridge:** Desktop Electron builds connect to the shared Apple Silicon **`mlx-voice-kit`** Unix-socket daemon (`Qwen3.5-9B-4bit`, prefix KV snapshot reuse, bounded 45-token micro-thinking, `90s` idle-TTL → **`0 MB` GPU VRAM**; hybrid Apple Vision + `PaddleOCR-VL-1.6-4bit`) and a path-traversal-guarded **Obsidian Vault Bridge** (`obsidianBridge.cts`) for inline slides, Markdown heading IDs, AI chapter quizzes, and cognitive-load pacing.
+- **Cross-Platform Delivery & Evolution:** Single `React 19.1.1` / `TypeScript 5.8` / `Vite 6` codebase targeting Web/PWA (`academic-os.pages.dev`), Desktop (`Electron 36` with OS keychain `safeStorage`), and Mobile (`Capacitor 8` with **5 native Android home-screen widget classes**). Supersedes the earlier [`Academic-OS30`](https://github.com/Ta-Pc/Academic-OS30) prototype (August 2025: Next.js 14, React 18, Prisma 6, PostgreSQL, Docker Compose).
 
 ### Key Capabilities
-- **AI Advisor Suite (`v7.4.0`):** Built-in AI chatbot for academic planning and prompt-based Smart Calendar extraction.
-- **The Choice Hub:** Dual ingestion path supporting both AI-assisted extraction and traditional manual CSV uploads, with detection for `Results (%)` and assessment categories.
-- **Yearly Ecosystem:** "Year Block" abstraction unifying semesters into a single yearly overview, with second-level time precision for logging.
-- **Mobile-First Interface:** Refined navigation, floating action button (FAB) positioning, and clean responsive headers.
+- **AI Advisor, MCP & 17 Agent Tool Modules:** Prompt-based Smart Calendar extraction, guarded in-app agent tools, and human-reviewed MCP proposals.
+- **Practice Diagnostics & Exam Hierarchy:** Dedicated practice session deck, attempt review, exam sections/topic hierarchy, and lap timer.
+- **Content-Aware Study Pacer & Obsidian Study Hub (`v7.15.x`):** Inline Obsidian slides, AI chapter quiz extraction, review mode, cognitive-load parsing, and manual semester mark overrides.
+- **Focus Reconciliation & BI Analytics:** Lid-close/power-suspend auto-pause reconciliation, App Nap guard, weekly BI snapshots, `exceljs` export, `KaTeX` math rendering, and `Monaco` editor integration.
+- **Cross-Platform Notifications & Widgets:** iOS 30-day queue budgeting, 7-day pre-calculated daily summaries, SQLite notification history, and native Android home-screen widgets.
 
 ### Verified Stack
-- **Frontend & State:** `React`, `Vite`, `TypeScript`, `Zustand`, `TanStack Query`
-- **Storage & Sync:** `SQLite (WASM)` via `sql.js`, `Google Drive API (OAuth 2.0)`
-- **AI & Governance:** Integrated LLM advisor & calendar extraction; companion `SAVEPOINT` dry-run proposal staging pipeline
-- **Packaging & CI/CD:** `Electron` (Windows `Academic.OS.exe` in `v7.2.1`), `Capacitor` (Android `Academic-OS.apk` in `v7.4.0`; iOS `AcademicOS.ipa` in `v7.2.1`), `GitHub Actions`
+- **Frontend & UI:** `React 19.1.1`, `TypeScript ~5.8.2`, `Vite 6.4.1`, `Tailwind CSS 3.4.3`, `react-router-dom 7.9.3`, `Framer Motion 12.26.0`, `Recharts 2.12.0`, `KaTeX 0.16.45`, `@monaco-editor/react 4.7.0`
+- **State, Validation & Compute:** `Zustand 5.0.8`, `TanStack Query 5.90.16`, `Immer 10.1.3`, `Zod 4.1.11`, Web Worker analytics, `hot-formula-parser`, `exceljs`
+- **Storage & Sync:** `SQLite WASM` (`sql.js 1.13.0`), `@capacitor-community/sqlite 7.0.2`, `localforage`, **46 migrations**, **HLC** conflict resolution, `Google Drive API (OAuth 2.0)`
+- **AI, MCP & Local Sidecar:** `@google/genai 1.43.0`, `@modelcontextprotocol/sdk 1.30.0` (5 tools), **17 Agent tool modules**, `mlx-voice-kit` (`Qwen3.5-9B-4bit`, `90s` idle → `0 MB` VRAM), `obsidianBridge.cts`
+- **Packaging, Testing & CI:** `Electron 36.3.2` (`safeStorage`, Win/macOS/Linux), `Capacitor 8.0.0` (Android/iOS + 5 native Android widget classes), `Vitest 3.2.4`, `knip`, GitHub Actions (`ci.yml` on Node 22 + `ios-build.yml`)
 
 ### Outcome & Scope
-- **20 shipped GitHub releases** culminating in **`v7.4.0` (*The AI & Ecosystem Update*, February 2026)**, live on the web at `academic-os.pages.dev`.
-- **Distribution Note:** The public `Academic-OS` repository hosts the compiled binary release channel, product documentation (`docs/`), architecture definition PDF, legal notices (`LICENCE` — proprietary personal-use license for compiled releases), and legacy reference modules (`src/legacy/`).
+- **~139.4k clean LOC** (`src/` 136,470 L across 605 files, `electron/` 2,256 L, `android/` 441 L, `ios/` 90 L, `scripts/` 162 L, `study_ai_bridge.py` 289 L — excluding generated CSS/build artifacts).
+- **42 test files / 310 Vitest cases** (including 18 MCP integration E2E tests and 11 `PendingAiMigrationService` tests), validated in CI alongside typecheck, production build, and `knip` dead-code checks.
+- **97 tags** in the active private codebase through **`v7.15.2`** (November 2026); **20 public GitHub binary releases** through **`v7.4.0`** (`Academic-OS.apk` in `v7.4.0`; `Academic.OS.exe` and `AcademicOS.ipa` in `v7.2.1`).
+- **Distribution Note:** The public `Academic-OS` repository hosts the compiled binary release channel, product documentation (`docs/`), `CHANGELOG.md`, architecture definition PDF, legal notices (`LICENCE` — proprietary personal-use license for compiled releases), and legacy reference modules (`src/legacy/`). Source code remains proprietary.
 
 ---
 
